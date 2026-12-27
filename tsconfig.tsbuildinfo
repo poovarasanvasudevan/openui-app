@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/accountmenu.tsx","./src/components/composer.tsx","./src/components/icons.tsx","./src/components/integrationscommandbar.tsx","./src/components/leftrail.tsx","./src/components/settingspage.tsx","./src/components/sidebar.tsx","./src/components/suggestionchips.tsx","./src/data/integrations.ts"],"version":"5.8.3"}
