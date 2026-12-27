@@ -10,7 +10,11 @@ import {
 import { parseAsBoolean, parseAsString, useQueryState } from 'nuqs';
 import { SidebarToggleIcon } from './components/Icons';
 import { LeftRail, type NavSection } from './components/LeftRail';
-import { Sidebar, type ThreadSummary } from './components/Sidebar';
+import {
+  Sidebar,
+  type ResourceRouteId,
+  type ThreadSummary,
+} from './components/Sidebar';
 import { Composer, MODELS, type ModelOption } from './components/Composer';
 import { SuggestionChips } from './components/SuggestionChips';
 import { IntegrationsCommandBar } from './components/IntegrationsCommandBar';
@@ -19,6 +23,15 @@ import {
   SettingsPage,
   type SettingsTab,
 } from './components/SettingsPage';
+import { SkillsPage } from './components/SkillsPage';
+import {
+  AppsPage,
+  ArtifactsPage,
+  DevicesPage,
+  InboxPage,
+  InternetPage,
+  SecretsPage,
+} from './components/ResourcesPages';
 import { INTEGRATIONS_CATALOG } from './data/integrations';
 
 interface ChatMessage {
@@ -252,16 +265,31 @@ export default function App() {
     },
   ]);
 
-  // Derive active rail section and active thread ID from the URL path
+  // Derive active rail section, active resource tab, and active thread ID from the URL path
   const pathname = location.pathname;
   const isSettings = pathname.startsWith('/settings');
   const activeThreadMatch = pathname.match(/^\/agents\/([^/]+)/);
   const activeThreadId = activeThreadMatch ? activeThreadMatch[1] : null;
 
+  const RESOURCE_ROUTES: ResourceRouteId[] = [
+    'devices',
+    'internet',
+    'apps',
+    'inbox',
+    'vault',
+    'skills',
+    'sheets',
+  ];
+  const activeResource: ResourceRouteId | null =
+    RESOURCE_ROUTES.find(
+      (r) => pathname === `/${r}` || pathname.startsWith(`/${r}/`)
+    ) ?? null;
+  const isResources = activeResource !== null;
+
   const activeSection: NavSection = (() => {
     if (integrationsOpen) return 'integrations';
     if (pathname.startsWith('/settings')) return 'settings';
-    if (pathname.startsWith('/resources')) return 'resources';
+    if (isResources || pathname.startsWith('/resources')) return 'resources';
     if (pathname.startsWith('/projects')) return 'projects';
     if (pathname.startsWith('/routines')) return 'routines';
     if (pathname.startsWith('/analytics')) return 'analytics';
@@ -358,6 +386,10 @@ export default function App() {
       navigate('/settings/general');
       return;
     }
+    if (section === 'resources') {
+      navigate('/devices?sidebar=true');
+      return;
+    }
     navigate(`/${section}`);
   };
 
@@ -384,14 +416,20 @@ export default function App() {
 
       {!isSettings && (
         <Sidebar
+          mode={isResources ? 'resources' : 'agents'}
           open={sidebarOpen}
+          workspaceName={activeOrg}
           threads={threads}
           activeThreadId={activeThreadId}
+          activeResource={activeResource}
           searchQuery={searchQuery}
           onSearchChange={(val) => void setSearchQuery(val || null)}
           onClose={() => void setSidebarOpen(null)}
           onNewChat={handleNewChat}
           onSelectThread={(id) => navigate(`/agents/${id}`)}
+          onSelectResource={(resId) =>
+            navigate(`/${resId}${sidebarOpen ? '?sidebar=true' : ''}`)
+          }
         />
       )}
 
@@ -449,7 +487,35 @@ export default function App() {
           />
           <Route
             path="/resources"
-            element={<SectionEmptyPage section="resources" />}
+            element={<Navigate to="/devices?sidebar=true" replace />}
+          />
+          <Route
+            path="/devices"
+            element={<DevicesPage sidebarOpen={sidebarOpen} />}
+          />
+          <Route
+            path="/internet"
+            element={<InternetPage sidebarOpen={sidebarOpen} />}
+          />
+          <Route
+            path="/apps"
+            element={<AppsPage sidebarOpen={sidebarOpen} />}
+          />
+          <Route
+            path="/inbox"
+            element={<InboxPage sidebarOpen={sidebarOpen} />}
+          />
+          <Route
+            path="/vault"
+            element={<SecretsPage sidebarOpen={sidebarOpen} />}
+          />
+          <Route
+            path="/skills"
+            element={<SkillsPage sidebarOpen={sidebarOpen} />}
+          />
+          <Route
+            path="/sheets"
+            element={<ArtifactsPage sidebarOpen={sidebarOpen} />}
           />
           <Route
             path="/projects"
