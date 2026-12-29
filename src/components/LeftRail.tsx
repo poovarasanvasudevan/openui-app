@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { AccountMenu } from './AccountMenu';
+import { useRef, useState } from "react";
+import { AccountMenu } from "./AccountMenu";
 import {
   AgentsIcon,
   AnalyticsIcon,
@@ -11,18 +11,18 @@ import {
   ResourcesIcon,
   RoutinesIcon,
   SettingsIcon,
-} from './Icons';
+} from "./Icons";
 
 export type NavSection =
-  | 'overview'
-  | 'agents'
-  | 'resources'
-  | 'projects'
-  | 'routines'
-  | 'analytics'
-  | 'integrations'
-  | 'contact'
-  | 'settings';
+  | "overview"
+  | "agents"
+  | "resources"
+  | "projects"
+  | "routines"
+  | "analytics"
+  | "integrations"
+  | "contact"
+  | "settings";
 
 interface LeftRailProps {
   activeSection: NavSection;
@@ -40,12 +40,17 @@ const PRIMARY_ITEMS: {
   icon: typeof OverviewIcon;
   disabled?: boolean;
 }[] = [
-  { id: 'overview', label: 'Overview · Coming soon', icon: OverviewIcon, disabled: true },
-  { id: 'agents', label: 'Agents', icon: AgentsIcon },
-  { id: 'resources', label: 'Resources', icon: ResourcesIcon },
-  { id: 'projects', label: 'Projects', icon: ProjectsIcon },
-  { id: 'routines', label: 'Routines', icon: RoutinesIcon },
-  { id: 'analytics', label: 'Analytics', icon: AnalyticsIcon },
+  {
+    id: "overview",
+    label: "Overview · Coming soon",
+    icon: OverviewIcon,
+    disabled: true,
+  },
+  { id: "agents", label: "Agents", icon: AgentsIcon },
+  { id: "resources", label: "Resources", icon: ResourcesIcon },
+  { id: "projects", label: "Projects", icon: ProjectsIcon },
+  { id: "routines", label: "Routines", icon: RoutinesIcon },
+  { id: "analytics", label: "Analytics", icon: AnalyticsIcon },
 ];
 
 export function LeftRail({
@@ -79,9 +84,9 @@ export function LeftRail({
             key={id}
             type="button"
             className="v2-rail__item"
-            aria-label={disabled ? 'Overview (coming soon)' : label}
-            aria-current={activeSection === id ? 'page' : undefined}
-            aria-disabled={disabled ? 'true' : undefined}
+            aria-label={disabled ? "Overview (coming soon)" : label}
+            aria-current={activeSection === id ? "page" : undefined}
+            aria-disabled={disabled ? "true" : undefined}
             onClick={() => {
               if (!disabled) onSelectSection(id);
             }}
@@ -91,14 +96,18 @@ export function LeftRail({
           </button>
         ))}
 
-        <span className="v2-rail__line" style={{ margin: '4px 0' }} aria-hidden="true" />
+        <span
+          className="v2-rail__line"
+          style={{ margin: "4px 0" }}
+          aria-hidden="true"
+        />
 
         <button
           type="button"
           className="v2-rail__item"
           aria-label="Integrations"
-          aria-current={activeSection === 'integrations' ? 'page' : undefined}
-          onClick={() => onSelectSection('integrations')}
+          aria-current={activeSection === "integrations" ? "page" : undefined}
+          onClick={() => onSelectSection("integrations")}
         >
           <IntegrationsIcon />
           <span className="v2-rail__tooltip">Integrations</span>
@@ -112,8 +121,8 @@ export function LeftRail({
           type="button"
           className="v2-rail__item"
           aria-label="Contact"
-          aria-current={activeSection === 'contact' ? 'page' : undefined}
-          onClick={() => onSelectSection('contact')}
+          aria-current={activeSection === "contact" ? "page" : undefined}
+          onClick={() => onSelectSection("contact")}
         >
           <ContactIcon />
           <span className="v2-rail__tooltip">Contact</span>
@@ -122,8 +131,8 @@ export function LeftRail({
           type="button"
           className="v2-rail__item"
           aria-label="Settings"
-          aria-current={activeSection === 'settings' ? 'page' : undefined}
-          onClick={() => onSelectSection('settings')}
+          aria-current={activeSection === "settings" ? "page" : undefined}
+          onClick={() => onSelectSection("settings")}
         >
           <SettingsIcon />
           <span className="v2-rail__tooltip">Settings</span>
@@ -139,7 +148,15 @@ export function LeftRail({
             aria-expanded={accountOpen}
             onClick={() => setAccountOpen((prev) => !prev)}
           >
-            <span className="v2-rail__avatar">PV</span>
+            <span className="v2-rail__avatar">
+              <img
+                src={`https://tse3.mm.bing.net/th/id/OIP.4R1b_kT6wzIPCNMnhD31bQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3`}
+                alt="User Avatar"
+                width={24}
+                className="v2-rail__avatar"
+                height={24}
+              />
+            </span>
           </button>
 
           <AccountMenu

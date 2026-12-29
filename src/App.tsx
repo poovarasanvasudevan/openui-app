@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import "./styles/base.css";
+
+import { useState } from "react";
 import {
   Navigate,
   Route,
@@ -6,24 +8,24 @@ import {
   useLocation,
   useNavigate,
   useParams,
-} from 'react-router';
-import { parseAsBoolean, parseAsString, useQueryState } from 'nuqs';
-import { SidebarToggleIcon } from './components/Icons';
-import { LeftRail, type NavSection } from './components/LeftRail';
+} from "react-router";
+import { parseAsBoolean, parseAsString, useQueryState } from "nuqs";
+import { SidebarToggleIcon } from "./components/Icons";
+import { LeftRail, type NavSection } from "./components/LeftRail";
 import {
   Sidebar,
   type ResourceRouteId,
   type ThreadSummary,
-} from './components/Sidebar';
-import { Composer, MODELS, type ModelOption } from './components/Composer';
-import { SuggestionChips } from './components/SuggestionChips';
-import { IntegrationsCommandBar } from './components/IntegrationsCommandBar';
+} from "./components/Sidebar";
+import { Composer, MODELS, type ModelOption } from "./components/Composer";
+import { SuggestionChips } from "./components/SuggestionChips";
+import { IntegrationsCommandBar } from "./components/IntegrationsCommandBar";
 import {
   SETTINGS_TABS,
   SettingsPage,
   type SettingsTab,
-} from './components/SettingsPage';
-import { SkillsPage } from './components/SkillsPage';
+} from "./components/SettingsPage";
+import { SkillsPage } from "./components/SkillsPage";
 import {
   AppsPage,
   ArtifactsPage,
@@ -31,12 +33,12 @@ import {
   InboxPage,
   InternetPage,
   SecretsPage,
-} from './components/ResourcesPages';
-import { INTEGRATIONS_CATALOG } from './data/integrations';
+} from "./components/ResourcesPages";
+import { INTEGRATIONS_CATALOG } from "./data/integrations";
 
 interface ChatMessage {
   id: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   content: string;
   modelName?: string;
 }
@@ -46,39 +48,39 @@ interface Thread extends ThreadSummary {
 }
 
 const SECTION_DESCRIPTIONS: Record<
-  Exclude<NavSection, 'agents' | 'settings' | 'integrations'>,
+  Exclude<NavSection, "agents" | "settings" | "integrations">,
   { title: string; subtitle: string }
 > = {
   overview: {
-    title: 'Overview',
-    subtitle: 'Workspace summary and agent activity overview (coming soon).',
+    title: "Overview",
+    subtitle: "Workspace summary and agent activity overview (coming soon).",
   },
   resources: {
-    title: 'Resources',
-    subtitle: 'Manage connected devices, credentials, and extracted artifacts.',
+    title: "Resources",
+    subtitle: "Manage connected devices, credentials, and extracted artifacts.",
   },
   projects: {
-    title: 'Projects',
-    subtitle: 'Organize app maps, schemas, and agent workflows by project.',
+    title: "Projects",
+    subtitle: "Organize app maps, schemas, and agent workflows by project.",
   },
   routines: {
-    title: 'Routines',
-    subtitle: 'Schedule recurring mobile automations and price monitors.',
+    title: "Routines",
+    subtitle: "Schedule recurring mobile automations and price monitors.",
   },
   analytics: {
-    title: 'Analytics',
-    subtitle: 'Track run success rates, latency, and token usage.',
+    title: "Analytics",
+    subtitle: "Track run success rates, latency, and token usage.",
   },
   contact: {
-    title: 'Contact & Support',
-    subtitle: 'Reach the Lusor team for onboarding or enterprise support.',
+    title: "Contact & Support",
+    subtitle: "Reach the Lusor team for onboarding or enterprise support.",
   },
 };
 
 function SectionEmptyPage({
   section,
 }: {
-  section: Exclude<NavSection, 'agents' | 'settings' | 'integrations'>;
+  section: Exclude<NavSection, "agents" | "settings" | "integrations">;
 }) {
   const { title, subtitle } = SECTION_DESCRIPTIONS[section];
   return (
@@ -114,7 +116,7 @@ function AgentsView({
 }: AgentsViewProps) {
   const { threadId } = useParams<{ threadId?: string }>();
   const activeThread = threadId
-    ? threads.find((t) => t.id === threadId) ?? null
+    ? (threads.find((t) => t.id === threadId) ?? null)
     : null;
 
   if (threadId && !activeThread) {
@@ -128,7 +130,7 @@ function AgentsView({
           <div className="v2-chat__inner">
             {activeThread.messages.map((msg) => (
               <div key={msg.id} className={`v2-msg v2-msg--${msg.role}`}>
-                {msg.role === 'assistant' && msg.modelName && (
+                {msg.role === "assistant" && msg.modelName && (
                   <div className="v2-msg__meta">{msg.modelName}</div>
                 )}
                 <div className="v2-msg__bubble">{msg.content}</div>
@@ -197,7 +199,7 @@ function SettingsRouteView({
     <SettingsPage
       activeTab={validTab}
       onSelectTab={(nextTab) => navigate(`/settings/${nextTab}`)}
-      onBackToApp={() => navigate('/agents')}
+      onBackToApp={() => navigate("/agents")}
       workspaceName={workspaceName}
       onWorkspaceNameChange={onWorkspaceNameChange}
     />
@@ -210,56 +212,56 @@ export default function App() {
 
   // URL query-based state managed by nuqs
   const [sidebarOpen, setSidebarOpen] = useQueryState(
-    'sidebar',
-    parseAsBoolean.withDefault(false)
+    "sidebar",
+    parseAsBoolean.withDefault(false),
   );
   const [searchQuery, setSearchQuery] = useQueryState(
-    'q',
-    parseAsString.withDefault('')
+    "q",
+    parseAsString.withDefault(""),
   );
   const [integrationsOpen, setIntegrationsOpen] = useQueryState(
-    'integrations',
-    parseAsBoolean.withDefault(false)
+    "integrations",
+    parseAsBoolean.withDefault(false),
   );
   const [modelId, setModelId] = useQueryState(
-    'model',
-    parseAsString.withDefault(MODELS[0].id)
+    "model",
+    parseAsString.withDefault(MODELS[0].id),
   );
   const [extendedThinking, setExtendedThinking] = useQueryState(
-    'thinking',
-    parseAsBoolean.withDefault(true)
+    "thinking",
+    parseAsBoolean.withDefault(true),
   );
   const [activeOrg, setActiveOrg] = useQueryState(
-    'org',
-    parseAsString.withDefault('Default')
+    "org",
+    parseAsString.withDefault("Default"),
   );
 
-  const organizations = ['Default', 'Personal'];
+  const organizations = ["Default", "Personal"];
   const selectedModel = MODELS.find((m) => m.id === modelId) ?? MODELS[0];
 
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState("");
   const [connectedIds, setConnectedIds] = useState<Set<string>>(
     () =>
       new Set(
-        INTEGRATIONS_CATALOG.filter((i) => i.defaultConnected).map((i) => i.id)
-      )
+        INTEGRATIONS_CATALOG.filter((i) => i.defaultConnected).map((i) => i.id),
+      ),
   );
   const [threads, setThreads] = useState<Thread[]>([
     {
-      id: 'thread-1',
-      title: 'Scrape catalog prices',
+      id: "thread-1",
+      title: "Scrape catalog prices",
       messages: [
         {
-          id: 'm1',
-          role: 'user',
-          content: 'Scrape structured product listings from my mobile app.',
+          id: "m1",
+          role: "user",
+          content: "Scrape structured product listings from my mobile app.",
         },
         {
-          id: 'm2',
-          role: 'assistant',
-          modelName: 'DeepSeek V4.1 Flash',
+          id: "m2",
+          role: "assistant",
+          modelName: "DeepSeek V4.1 Flash",
           content:
-            'Ready to inspect the mobile app. Select a target device or provide the package name to start mapping product screens.',
+            "Ready to inspect the mobile app. Select a target device or provide the package name to start mapping product screens.",
         },
       ],
     },
@@ -267,39 +269,39 @@ export default function App() {
 
   // Derive active rail section, active resource tab, and active thread ID from the URL path
   const pathname = location.pathname;
-  const isSettings = pathname.startsWith('/settings');
+  const isSettings = pathname.startsWith("/settings");
   const activeThreadMatch = pathname.match(/^\/agents\/([^/]+)/);
   const activeThreadId = activeThreadMatch ? activeThreadMatch[1] : null;
 
   const RESOURCE_ROUTES: ResourceRouteId[] = [
-    'devices',
-    'internet',
-    'apps',
-    'inbox',
-    'vault',
-    'skills',
-    'sheets',
+    "devices",
+    "internet",
+    "apps",
+    "inbox",
+    "vault",
+    "skills",
+    "sheets",
   ];
   const activeResource: ResourceRouteId | null =
     RESOURCE_ROUTES.find(
-      (r) => pathname === `/${r}` || pathname.startsWith(`/${r}/`)
+      (r) => pathname === `/${r}` || pathname.startsWith(`/${r}/`),
     ) ?? null;
   const isResources = activeResource !== null;
 
   const activeSection: NavSection = (() => {
-    if (integrationsOpen) return 'integrations';
-    if (pathname.startsWith('/settings')) return 'settings';
-    if (isResources || pathname.startsWith('/resources')) return 'resources';
-    if (pathname.startsWith('/projects')) return 'projects';
-    if (pathname.startsWith('/routines')) return 'routines';
-    if (pathname.startsWith('/analytics')) return 'analytics';
-    if (pathname.startsWith('/contact')) return 'contact';
-    return 'agents';
+    if (integrationsOpen) return "integrations";
+    if (pathname.startsWith("/settings")) return "settings";
+    if (isResources || pathname.startsWith("/resources")) return "resources";
+    if (pathname.startsWith("/projects")) return "projects";
+    if (pathname.startsWith("/routines")) return "routines";
+    if (pathname.startsWith("/analytics")) return "analytics";
+    if (pathname.startsWith("/contact")) return "contact";
+    return "agents";
   })();
 
   const handleNewChat = () => {
-    setInputValue('');
-    navigate('/agents');
+    setInputValue("");
+    navigate("/agents");
   };
 
   const handleSubmit = (currentThreadId: string | null) => {
@@ -308,16 +310,16 @@ export default function App() {
 
     const userMsg: ChatMessage = {
       id: `msg-${Date.now()}-u`,
-      role: 'user',
+      role: "user",
       content: trimmed,
     };
 
     const assistantMsg: ChatMessage = {
       id: `msg-${Date.now()}-a`,
-      role: 'assistant',
+      role: "assistant",
       modelName: selectedModel.name,
       content: `Queued with ${selectedModel.name}${
-        extendedThinking ? ' (extended thinking)' : ''
+        extendedThinking ? " (extended thinking)" : ""
       }. Connect a mobile device or target app to execute: “${trimmed}”.`,
     };
 
@@ -326,8 +328,8 @@ export default function App() {
         prev.map((t) =>
           t.id === currentThreadId
             ? { ...t, messages: [...t.messages, userMsg, assistantMsg] }
-            : t
-        )
+            : t,
+        ),
       );
     } else {
       const newThread: Thread = {
@@ -339,38 +341,42 @@ export default function App() {
       navigate(`/agents/${newThread.id}`);
     }
 
-    setInputValue('');
+    setInputValue("");
   };
 
   const handleAccountAction = (action: string) => {
     switch (action) {
-      case 'settings':
-        navigate('/settings/general');
+      case "settings":
+        navigate("/settings/general");
         break;
-      case 'usage':
-        navigate('/settings/usage');
+      case "usage":
+        navigate("/settings/usage");
         break;
-      case 'billing':
-        navigate('/settings/billing');
+      case "billing":
+        navigate("/settings/billing");
         break;
-      case 'invite-members':
-        navigate('/settings/members');
+      case "invite-members":
+        navigate("/settings/members");
         break;
-      case 'api-keys':
-        navigate('/settings/api-keys');
+      case "api-keys":
+        navigate("/settings/api-keys");
         break;
-      case 'connectors':
+      case "connectors":
         void setIntegrationsOpen(true);
         break;
-      case 'contact-support':
-        navigate('/contact');
+      case "contact-support":
+        navigate("/contact");
         break;
-      case 'documentation':
-      case 'setup-for-agents':
-        window.open('https://docs.lusor.ai', '_blank', 'noopener,noreferrer');
+      case "documentation":
+      case "setup-for-agents":
+        window.open("https://docs.lusor.ai", "_blank", "noopener,noreferrer");
         break;
-      case 'changelog':
-        window.open('https://lusor.ai/changelog', '_blank', 'noopener,noreferrer');
+      case "changelog":
+        window.open(
+          "https://lusor.ai/changelog",
+          "_blank",
+          "noopener,noreferrer",
+        );
         break;
       default:
         break;
@@ -378,16 +384,16 @@ export default function App() {
   };
 
   const handleSelectSection = (section: NavSection) => {
-    if (section === 'integrations') {
+    if (section === "integrations") {
       void setIntegrationsOpen(true);
       return;
     }
-    if (section === 'settings') {
-      navigate('/settings/general');
+    if (section === "settings") {
+      navigate("/settings/general");
       return;
     }
-    if (section === 'resources') {
-      navigate('/devices?sidebar=true');
+    if (section === "resources") {
+      navigate("/devices?sidebar=true");
       return;
     }
     navigate(`/${section}`);
@@ -403,7 +409,7 @@ export default function App() {
   };
 
   return (
-    <div className="v2-shell" data-settings={isSettings ? 'true' : undefined}>
+    <div className="v2-shell" data-settings={isSettings ? "true" : undefined}>
       <LeftRail
         activeSection={activeSection}
         activeOrg={activeOrg}
@@ -416,7 +422,7 @@ export default function App() {
 
       {!isSettings && (
         <Sidebar
-          mode={isResources ? 'resources' : 'agents'}
+          mode={isResources ? "resources" : "agents"}
           open={sidebarOpen}
           workspaceName={activeOrg}
           threads={threads}
@@ -428,7 +434,7 @@ export default function App() {
           onNewChat={handleNewChat}
           onSelectThread={(id) => navigate(`/agents/${id}`)}
           onSelectResource={(resId) =>
-            navigate(`/${resId}${sidebarOpen ? '?sidebar=true' : ''}`)
+            navigate(`/${resId}${sidebarOpen ? "?sidebar=true" : ""}`)
           }
         />
       )}

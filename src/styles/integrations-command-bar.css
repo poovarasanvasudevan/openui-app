@@ -196,7 +196,6 @@
   padding: 0 4px 4px;
   overflow-y: auto;
   border-right: 0.5px solid var(--ui-ipc-line);
-  scrollbar-width: thin;
 }
 
 .ui-ipc__group {
